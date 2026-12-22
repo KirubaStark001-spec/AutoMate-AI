@@ -1,0 +1,148 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0b0d;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #141417;
+}
+
+.logo {
+    color: #ff6b00;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+.hero {
+    padding: 110px 7%;
+    background: linear-gradient(90deg, #111, #29211c);
+}
+
+.hero h1 {
+    font-size: 52px;
+    max-width: 650px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ff6b00;
+}
+
+.hero p {
+    color: #bbb;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 6px 0 0 6px;
+}
+
+.search-box button {
+    background: #ff6b00;
+    color: white;
+    border: none;
+    padding: 16px 25px;
+    cursor: pointer;
+}
+
+.section {
+    padding: 55px 7%;
+}
+
+.section h2 {
+    margin-bottom: 25px;
+}
+
+.vehicle-box {
+    background: #1a1a1e;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.vehicle-box select {
+    padding: 13px;
+    margin: 10px 10px 0 0;
+    background: #29292e;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    background: #141417;
+}
+
+/* Compatible Parts Section */
+
+.parts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.part-card {
+    background: #1a1a1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.part-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff6b00;
+}
+
+.part-card h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.part-card p {
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.part-card h4 {
+    color: #ff6b00;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+#vehicle-result {
+    margin-top: 20px;
+    color: #ff6b00;
+    font-weight: bold;
+}
+

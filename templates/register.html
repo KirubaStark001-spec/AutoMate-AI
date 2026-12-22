@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AutoMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">AutoMate AI</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="vehicle-box">
+            <h2>Create Your Account</h2>
+
+            <form action="/register" method="POST">
+                <input type="text" name="name"
+                       placeholder="Full Name" required>
+
+                <br><br>
+
+                <input type="email" name="email"
+                       placeholder="Email Address" required>
+
+                <br><br>
+
+                <input type="password" name="password"
+                       placeholder="Password" minlength="8" required>
+
+                <br><br>
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <p>Already have an account? <a href="/login">Login</a></p>
+        </div>
+    </section>
+
+</body>
+</html>

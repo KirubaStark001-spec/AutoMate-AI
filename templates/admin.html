@@ -1,0 +1,639 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMate AI | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1,
+        .section-title {
+            color: #ff6b35;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .stat-card h3 {
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            color: #ff6b35;
+            font-size: 28px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card small {
+            color: #888;
+        }
+
+        .orders-section,
+        .management-section {
+            overflow-x: auto;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
+
+        .orders-section h2,
+        .management-section h2 {
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .orders-table th {
+            color: #ff6b35;
+        }
+
+        .orders-table td {
+            color: #eee;
+        }
+
+        .orders-table select {
+            padding: 8px;
+            border-radius: 6px;
+            background: #292929;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        .update-btn,
+        .product-btn {
+            padding: 10px 16px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .update-btn:hover,
+        .product-btn:hover {
+            background: #e45a25;
+        }
+
+        .admin-link {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+
+        .management-section p {
+            color: #ccc;
+            margin-bottom: 18px;
+        }
+
+        .analytics-note {
+            color: #999;
+            font-size: 13px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .chart-container {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .chart-container h2 {
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 100px;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .chart-date {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .bar-background {
+            height: 18px;
+            background: #333;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #ff6b35;
+            border-radius: 20px;
+            min-width: 3px;
+        }
+
+        .forecast-bar {
+            background: #3b82f6;
+        }
+
+        .chart-value {
+            color: #eee;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .empty-chart {
+            color: #aaa;
+            padding: 15px 0;
+        }
+
+        .forecast-panel {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .forecast-panel h2 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+
+        .forecast-status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: #493817;
+            color: #ffc76b;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .forecast-status.ready {
+            background: #173d2b;
+            color: #72e6a1;
+        }
+
+        .forecast-status.unavailable {
+            background: #4a2020;
+            color: #ff9999;
+        }
+
+        .forecast-message {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .forecast-metric {
+            background: #252525;
+            border: 1px solid #383838;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .forecast-metric h3 {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .forecast-metric p {
+            color: #ff6b35;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .forecast-panel h3 {
+            color: #eee;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .chart-row {
+                grid-template-columns: 85px 1fr 75px;
+                gap: 7px;
+            }
+
+            .chart-date,
+            .chart-value {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- HEADER -->
+
+    <div class="admin-header">
+        <div>
+            <h1>AutoMate AI Admin Panel</h1>
+            <p>Welcome, {{ session.get("user_name") }}</p>
+        </div>
+
+        <div>
+            <a href="/" class="admin-link">Home</a> |
+            <a href="/logout" class="admin-link">Logout</a>
+        </div>
+    </div>
+
+    <!-- DASHBOARD OVERVIEW -->
+
+    <h2 class="section-title">Dashboard Overview</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p>{{ stats.total_users }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Orders</h3>
+            <p>{{ stats.total_orders }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Order Value</h3>
+            <p>₹{{ "%.2f"|format(stats.total_sales) }}</p>
+            <small>Includes all order statuses</small>
+        </div>
+
+    </div>
+
+    <!-- SALES ANALYTICS -->
+
+    <h2 class="section-title">AI & Sales Analytics 📊</h2>
+
+    <p class="analytics-note">
+        Sales figures below exclude cancelled orders.
+    </p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Sales Revenue</h3>
+            <p>₹{{ "%.2f"|format(sales.total_revenue) }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Valid Orders</h3>
+            <p>{{ sales.total_orders }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Products Sold</h3>
+            <p>{{ sales.total_quantity }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Best-Selling Product</h3>
+            <p style="font-size: 20px;">
+                {{ sales.best_selling_product }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- DAILY SALES CHART -->
+
+    <div class="chart-container">
+
+        <h2>Daily Sales Report</h2>
+
+        {% if sales.daily_sales %}
+
+            {% set max_sales = sales.daily_sales|map(attribute='sales')|max %}
+
+            {% if max_sales <= 0 %}
+                {% set max_sales = 1 %}
+            {% endif %}
+
+            {% for item in sales.daily_sales %}
+
+            <div class="chart-row">
+
+                <div class="chart-date">
+                    {{ item.date }}
+                </div>
+
+                <div class="bar-background">
+                    <div class="bar-fill"
+                         style="width: {{ (item.sales / max_sales * 100)|round(1) }}%;">
+                    </div>
+                </div>
+
+                <div class="chart-value">
+                    ₹{{ "%.2f"|format(item.sales) }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-chart">No sales data available yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- RANDOM FOREST SALES FORECAST -->
+
+    <div class="forecast-panel">
+
+        <h2>Random Forest Sales Forecast 🤖</h2>
+
+        <div>
+            <span class="forecast-status
+                {% if forecast_status == 'Model Trained' %}ready
+                {% elif forecast_status == 'Unavailable' %}unavailable
+                {% endif %}">
+                {{ forecast_status }}
+            </span>
+        </div>
+
+        <p class="forecast-message">
+            {{ forecast_message }}
+        </p>
+
+        <div class="forecast-grid">
+
+            <div class="forecast-metric">
+                <h3>Available Calendar Days</h3>
+                <p>{{ forecast_available_days }}</p>
+            </div>
+
+            <div class="forecast-metric">
+                <h3>Training Samples</h3>
+                <p>{{ forecast_training_samples }}</p>
+            </div>
+
+            <div class="forecast-metric">
+                <h3>Required Samples</h3>
+                <p>{{ forecast_required_samples }}</p>
+            </div>
+
+            <div class="forecast-metric">
+                <h3>Mean Absolute Error</h3>
+
+                <p>
+                    {% if forecast_mae is not none %}
+                        ₹{{ "%.2f"|format(forecast_mae) }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </p>
+            </div>
+
+        </div>
+
+        {% if forecast_predictions %}
+
+            <h3>Next 7 Days Predicted Sales</h3>
+
+            {% set max_forecast = forecast_predictions|map(attribute='predicted_sales')|max %}
+
+            {% if max_forecast <= 0 %}
+                {% set max_forecast = 1 %}
+            {% endif %}
+
+            {% for item in forecast_predictions %}
+
+            <div class="chart-row">
+
+                <div class="chart-date">
+                    {{ item.date }}
+                </div>
+
+                <div class="bar-background">
+                    <div class="bar-fill forecast-bar"
+                         style="width: {{ (item.predicted_sales / max_forecast * 100)|round(1) }}%;">
+                    </div>
+                </div>
+
+                <div class="chart-value">
+                    ₹{{ "%.2f"|format(item.predicted_sales) }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <p class="analytics-note">
+                Predictions are estimates generated from historical sales.
+                Actual sales may differ.
+            </p>
+
+        {% else %}
+
+            <p class="analytics-note">
+                Seven-day predictions will appear after sufficient
+                real sales history becomes available and the model
+                passes training and evaluation.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- PRODUCT MANAGEMENT -->
+
+    <div class="management-section">
+
+        <h2>Product Management</h2>
+
+        <p>
+            Add new automotive products, manage inventory,
+            monitor stock and remove products.
+        </p>
+
+        <a href="/admin/products" class="product-btn">
+            Manage Products →
+        </a>
+
+    </div>
+
+    <!-- CUSTOMER ORDERS -->
+
+    <div class="orders-section">
+
+        <h2>Customer Orders</h2>
+
+        {% if orders %}
+
+        <table class="orders-table">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+                    <td>{{ order[1] }}</td>
+                    <td>{{ order[2] }}</td>
+                    <td>{{ order[3] }}</td>
+                    <td>₹{{ "%.2f"|format(order[4]) }}</td>
+                    <td>{{ order[5] }}</td>
+                    <td>{{ order[6] }}</td>
+
+                    <td>
+                        <form method="POST"
+                              action="/admin/update_order/{{ order[0] }}">
+
+                            <select name="status">
+
+                                {% for status in ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"] %}
+
+                                <option value="{{ status }}"
+                                    {% if order[5] == status %}selected{% endif %}>
+                                    {{ status }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <button type="submit" class="update-btn">
+                                Update
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No customer orders available yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- REGISTERED USERS -->
+
+    <div class="orders-section">
+
+        <h2>Registered Users 👥</h2>
+
+        {% if users %}
+
+        <table class="orders-table">
+
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Registered Date</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+                    <td>{{ user[0] }}</td>
+                    <td>{{ user[1] }}</td>
+                    <td>{{ user[2] }}</td>
+                    <td>{{ user[3] }}</td>
+                    <td>{{ user[4] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No registered users found.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

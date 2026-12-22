@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - AutoMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">AutoMate AI</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/cart">My Cart</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="section">
+        <h2>My Orders 📦</h2>
+
+        {% if orders %}
+            {% for order in orders %}
+                <div class="part-card">
+                    <h3>Order: {{ order[1] }}</h3>
+                    <p>Total Amount: ₹{{ "%.2f"|format(order[2]) }}</p>
+                    <p>Status: {{ order[3] }}</p>
+                    <p>Order Date: {{ order[4] }}</p>
+
+                    <h4>Ordered Products</h4>
+
+                    {% for item in order_items[order[0]] %}
+                        <p>
+                            {{ item[0] }} |
+                            Quantity: {{ item[1] }} |
+                            Price: ₹{{ item[2] }} |
+                            Subtotal: ₹{{ item[3] }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven't placed any orders yet.</p>
+        {% endif %}
+
+        <br>
+        <a href="/">Continue Shopping</a>
+    </section>
+
+</body>
+</html>

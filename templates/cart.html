@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - AutoMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">AutoMate AI</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/cart">My Cart 🛒</a>
+            <a href="/my_orders">My Orders 📦</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="section">
+
+        <h2>My Shopping Cart 🛒</h2>
+
+        {% if message %}
+            <p style="color: #ff6b00; margin: 15px 0;">{{ message }}</p>
+        {% endif %}
+
+        {% if items %}
+
+            <div class="parts-container">
+
+                {% for item in items %}
+
+                    <div class="part-card">
+
+                        <h3>{{ item[1] }}</h3>
+                        <p>Category: {{ item[2] }}</p>
+                        <p>Price: ₹{{ item[3] }}</p>
+
+                        <form action="/update_cart/{{ item[0] }}" method="POST">
+                            <label>Quantity:</label>
+                            <input
+                                type="number"
+                                name="quantity"
+                                value="{{ item[4] }}"
+                                min="1"
+                                required
+                            >
+                            <button type="submit">Update Quantity</button>
+                        </form>
+
+                        <h4>Total: ₹{{ item[5] }}</h4>
+
+                        <form action="/remove_from_cart/{{ item[0] }}" method="POST">
+                            <button type="submit">Remove from Cart ❌</button>
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <h2 style="margin-top: 30px;">
+                Grand Total: ₹{{ total_price }}
+            </h2>
+
+            <form action="/place_order" method="POST" style="margin-top: 20px;">
+                <button type="submit">Place Order 🚀</button>
+            </form>
+
+        {% else %}
+
+            <p>Your cart is empty.</p>
+            <a href="/">Continue Shopping</a>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>
