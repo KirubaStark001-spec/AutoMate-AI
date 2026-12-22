@@ -59,6 +59,24 @@ The platform also provides administrators with inventory management, order track
 
 The forecasting model requires sufficient real sales history before training.
 
+
+## 📸 Project Screenshots
+
+### Home Page
+![AutoMate AI Home Page](screenshots/01-home-page.webp)
+
+### Admin Dashboard & Sales Forecast
+![Admin Dashboard](screenshots/02-admin-dashboard-forecast.webp)
+
+### Compatible Parts & AI Recommendations
+![AI Recommendations](screenshots/03-compatible-parts-ai-recommendations.webp)
+
+### Customer Orders
+![My Orders](screenshots/04-my-orders.webp)
+
+### Product Management & Customer Management
+![Product Management](screenshots/05-product-management-orders-users.webp)
+
 ## 🛠️ Technologies Used
 
 | Category | Technologies |

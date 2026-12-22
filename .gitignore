@@ -28,3 +28,6 @@ app_before_route_fix.py
 # OS files
 .DS_Store
 Thumbs.db
+
+# JavaScript backup files
+static/js/vehicle_backup.js
